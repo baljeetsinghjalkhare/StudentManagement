@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 60px auto; }
+        input { width: 100%; padding: 8px; margin: 6px 0 14px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #2196F3; color: white; border: none; cursor: pointer; }
+        .error   { color: red;   margin-bottom: 10px; }
+        .success { color: green; margin-bottom: 10px; }
+        a { display: block; margin-top: 12px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<div class="error"   th:if="${error}"   th:text="${error}"></div>
+<div class="success" th:if="${success}" th:text="${success}"></div>
+
+<!-- Note: no th:object here — we use @RequestParam in the controller, not @ModelAttribute -->
+<form th:action="@{/login}" method="post">
+
+    <label>Email</label>
+    <input type="email" name="email" placeholder="your@email.com" required/>
+
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Password" required/>
+
+    <button type="submit">Login</button>
+</form>
+
+<a th:href="@{/register}">Not registered? Register here</a>
+
+</body>
+</html>

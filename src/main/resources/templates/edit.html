@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Student</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 60px auto; }
+        input { width: 100%; padding: 8px; margin: 6px 0 14px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #FF9800; color: white; border: none; cursor: pointer; }
+        a { display: block; margin-top: 12px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<h2>Edit Student</h2>
+
+<!-- th:action dynamically builds: /students/update/1 (or whatever the id is) -->
+<form th:action="@{/students/update/{id}(id=${student.id})}"
+      th:object="${student}"
+      method="post">
+
+    <label>Name</label>
+    <!-- th:field pre-fills the input with current values from DB -->
+    <input type="text"     th:field="*{name}"     required/>
+
+    <label>Email</label>
+    <input type="email"    th:field="*{email}"    required/>
+
+    <label>Password (leave blank to keep current)</label>
+    <input type="password" name="password" placeholder="New password (optional)"/>
+
+    <button type="submit">Update</button>
+</form>
+
+<a th:href="@{/dashboard}">Back to Dashboard</a>
+
+</body>
+</html>

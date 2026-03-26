@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--suppress ALL -->
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #f4f4f4; }
+        .add-form { background: #f9f9f9; padding: 16px; margin-top: 20px; border-radius: 6px; }
+        .add-form input { padding: 7px; margin-right: 6px; }
+        .btn-edit   { background: #FF9800; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px; }
+        .btn-delete { background: #f44336; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px; }
+        .logout { float: right; color: #666; }
+    </style>
+</head>
+<body>
+
+<h2>
+    Dashboard
+    <!-- th:text replaces the tag's text content with the variable value -->
+    <span th:text="'Welcome, ' + ${loggedInStudent.name}"></span>
+    <a class="logout" th:href="@{/logout}">Logout</a>
+</h2>
+
+<!-- Add student form -->
+<div class="add-form">
+    <h3>Add New Student</h3>
+    <form method="post" th:action="@{/students/add}" th:object="${new com.student.entity.Student()}">
+        <input type="text"     name="name"     placeholder="Name"     required/>
+        <input type="email"    name="email"    placeholder="Email"    required/>
+        <input type="password" name="password" placeholder="Password" required/>
+        <button type="submit">Add</button>
+    </form>
+</div>
+
+<!-- Students table -->
+<table>
+    <thead>
+    <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- th:each = loop — like for-each in Java -->
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}"></td>
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.email}"></td>
+        <td>
+            <!-- th:href builds URLs with variables -->
+            <a class="btn-edit"   th:href="@{/students/edit/{id}(id=${student.id})}">Edit</a>
+            <a class="btn-delete" th:href="@{/students/delete/{id}(id=${student.id})}"
+               onclick="return confirm('Delete this student?')">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
